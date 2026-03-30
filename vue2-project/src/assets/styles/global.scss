@@ -1,0 +1,150 @@
+@import "variables";
+@import "mixins";
+@import "reset";
+
+// 通用工具類別
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-muted { color: $text-muted; }
+.text-danger { color: $danger; }
+.text-success { color: $success; }
+.text-warning { color: $warning; }
+
+.font-weight-medium { font-weight: $font-weight-medium; }
+.font-weight-semibold { font-weight: $font-weight-semibold; }
+.font-weight-bold { font-weight: $font-weight-bold; }
+
+.mt-1 { margin-top: $spacing-xs; }
+.mt-2 { margin-top: $spacing-sm; }
+.mt-3 { margin-top: $spacing-md; }
+.mt-4 { margin-top: $spacing-lg; }
+.mb-1 { margin-bottom: $spacing-xs; }
+.mb-2 { margin-bottom: $spacing-sm; }
+.mb-3 { margin-bottom: $spacing-md; }
+.mb-4 { margin-bottom: $spacing-lg; }
+
+.d-flex { display: flex; }
+.align-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.flex-1 { flex: 1; }
+.gap-1 { gap: $spacing-xs; }
+.gap-2 { gap: $spacing-sm; }
+.gap-3 { gap: $spacing-md; }
+
+// CSS 自訂屬性 — 淺色主題（預設）
+:root {
+  --color-bg: #{$gray-100};
+  --color-surface: #{$white};
+  --color-text: #{$text-primary};
+  --color-text-secondary: #{$text-secondary};
+  --color-text-muted: #{$text-muted};
+  --color-border: #{$border-color};
+  --color-link: #{$primary};
+  --color-link-hover: #{$primary-dark};
+  --color-input-bg: #{$white};
+  --color-input-placeholder: #{$gray-500};
+  --color-table-header-bg: #{$gray-100};
+  --color-hover-bg: #{$gray-100};
+}
+
+// CSS 自訂屬性 — 深色主題
+body.dark-theme {
+  --color-bg: #{$dark-bg};
+  --color-surface: #{$dark-surface};
+  --color-text: #{$dark-text};
+  --color-text-secondary: rgba(#{red($dark-text)}, #{green($dark-text)}, #{blue($dark-text)}, 0.7);
+  --color-text-muted: rgba(#{red($dark-text)}, #{green($dark-text)}, #{blue($dark-text)}, 0.5);
+  --color-border: #{$dark-border};
+  --color-link: #{$primary-light};
+  --color-link-hover: #{lighten($primary-light, 10%)};
+  --color-input-bg: #{$dark-surface};
+  --color-input-placeholder: rgba(#{red($dark-text)}, #{green($dark-text)}, #{blue($dark-text)}, 0.4);
+  --color-table-header-bg: rgba(255, 255, 255, 0.05);
+  --color-hover-bg: #{$dark-border};
+
+  // 強制覆蓋元件 scoped styles 中硬編碼的淺色邊框
+  // scoped styles 會產生 [data-v-xxx] 屬性選擇器，特異性高於 *，所以需要 !important
+  *,
+  *::before,
+  *::after {
+    border-color: $dark-border !important;
+  }
+
+  // 覆蓋硬編碼的深色文字（排除語意色按鈕、徽章、趨勢指標、SVG）
+  *:not([class*="btn--primary"]):not([class*="btn--danger"]):not([class*="btn--success"]):not([class*="badge"]):not([class*="trend"]):not(svg):not(path) {
+    color: inherit;
+  }
+}
+
+// 使用 CSS 變數套用全域樣式
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-link);
+  &:hover {
+    color: var(--color-link-hover);
+  }
+}
+
+button {
+  color: var(--color-text);
+}
+
+input, textarea, select {
+  background-color: var(--color-input-bg);
+  border-color: var(--color-border);
+  color: var(--color-text);
+
+  &::placeholder {
+    color: var(--color-input-placeholder);
+  }
+}
+
+table, th, td {
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+th {
+  background-color: var(--color-table-header-bg);
+}
+
+hr {
+  border-color: var(--color-border);
+}
+
+footer {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+// 頁面過渡
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity $transition-base;
+}
+.fade-enter,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform $transition-base;
+}
+.slide-enter,
+.slide-leave-to {
+  transform: translateX(-100%);
+}

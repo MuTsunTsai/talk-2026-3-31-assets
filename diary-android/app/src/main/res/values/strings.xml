@@ -1,0 +1,20 @@
+<resources>
+	<string name="app_name">簡單日記</string>
+	<string name="new_entry">新增日記</string>
+	<string name="edit_entry">編輯日記</string>
+	<string name="title_hint">標題</string>
+	<string name="content_hint">寫下今天的心情…</string>
+	<string name="no_entries">還沒有任何日記\n點擊右下角的按鈕開始寫日記吧！</string>
+	<string name="bold">粗體</string>
+	<string name="italic">斜體</string>
+	<string name="heading">標題</string>
+	<string name="bullet_list">項目清單</string>
+	<string name="insert_image">插入圖片</string>
+	<string name="share">分享</string>
+	<string name="delete">刪除</string>
+	<string name="cancel">取消</string>
+	<string name="delete_confirm_title">刪除日記</string>
+	<string name="delete_confirm_message">確定要刪除這篇日記嗎？此操作無法復原。</string>
+	<string name="take_photo">拍照</string>
+	<string name="choose_from_gallery">從相簿選擇</string>
+</resources>

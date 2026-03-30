@@ -1,0 +1,108 @@
+// 響應式斷點
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == "sm" {
+    @media (min-width: 576px) { @content; }
+  } @else if $breakpoint == "md" {
+    @media (min-width: 768px) { @content; }
+  } @else if $breakpoint == "lg" {
+    @media (min-width: 992px) { @content; }
+  } @else if $breakpoint == "xl" {
+    @media (min-width: 1200px) { @content; }
+  }
+}
+
+// Flexbox 快捷
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// 截斷文字
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// 捲軸樣式
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: $gray-400;
+    border-radius: 3px;
+    &:hover {
+      background-color: $gray-500;
+    }
+  }
+}
+
+// 按鈕基礎
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-base;
+  border: 1px solid transparent;
+  border-radius: $border-radius;
+  cursor: pointer;
+  transition: all $transition-fast;
+  user-select: none;
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// 輸入框基礎
+@mixin input-base {
+  display: block;
+  width: 100%;
+  padding: $spacing-sm 12px;
+  font-size: $font-size-base;
+  font-family: $font-family;
+  line-height: $line-height-base;
+  color: var(--color-text, $text-primary);
+  background-color: var(--color-input-bg, $white);
+  border: 1px solid var(--color-border, $border-color);
+  border-radius: $border-radius;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.15);
+  }
+  &::placeholder {
+    color: var(--color-input-placeholder, $gray-500);
+  }
+}
+
+// 卡片樣式
+@mixin card {
+  background: var(--color-surface, $white);
+  border: 1px solid var(--color-border, $border-color);
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-sm;
+}

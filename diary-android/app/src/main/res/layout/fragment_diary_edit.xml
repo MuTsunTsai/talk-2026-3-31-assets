@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical">
+
+	<com.google.android.material.appbar.AppBarLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
+
+		<com.google.android.material.appbar.MaterialToolbar
+			android:id="@+id/toolbar"
+			android:layout_width="match_parent"
+			android:layout_height="?attr/actionBarSize"
+			app:navigationIcon="@drawable/ic_back" />
+
+	</com.google.android.material.appbar.AppBarLayout>
+
+	<EditText
+		android:id="@+id/editTitle"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="@null"
+		android:hint="@string/title_hint"
+		android:inputType="text"
+		android:maxLines="1"
+		android:paddingHorizontal="16dp"
+		android:paddingVertical="12dp"
+		android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="1dp"
+		android:layout_marginHorizontal="16dp"
+		android:background="?attr/colorOutlineVariant" />
+
+	<!-- 格式工具列 -->
+	<HorizontalScrollView
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:scrollbars="none">
+
+		<LinearLayout
+			android:id="@+id/formattingToolbar"
+			android:layout_width="wrap_content"
+			android:layout_height="48dp"
+			android:gravity="center_vertical"
+			android:orientation="horizontal"
+			android:paddingHorizontal="8dp">
+
+			<ImageButton
+				android:id="@+id/btnBold"
+				android:layout_width="40dp"
+				android:layout_height="40dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:contentDescription="@string/bold"
+				android:src="@drawable/ic_bold" />
+
+			<ImageButton
+				android:id="@+id/btnItalic"
+				android:layout_width="40dp"
+				android:layout_height="40dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:contentDescription="@string/italic"
+				android:src="@drawable/ic_italic" />
+
+			<ImageButton
+				android:id="@+id/btnHeading"
+				android:layout_width="40dp"
+				android:layout_height="40dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:contentDescription="@string/heading"
+				android:src="@drawable/ic_heading" />
+
+			<ImageButton
+				android:id="@+id/btnList"
+				android:layout_width="40dp"
+				android:layout_height="40dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:contentDescription="@string/bullet_list"
+				android:src="@drawable/ic_list" />
+
+			<ImageButton
+				android:id="@+id/btnImage"
+				android:layout_width="40dp"
+				android:layout_height="40dp"
+				android:background="?attr/selectableItemBackgroundBorderless"
+				android:contentDescription="@string/insert_image"
+				android:src="@drawable/ic_image" />
+
+		</LinearLayout>
+
+	</HorizontalScrollView>
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="1dp"
+		android:background="?attr/colorOutlineVariant" />
+
+	<!-- RichEditor -->
+	<jp.wasabeef.richeditor.RichEditor
+		android:id="@+id/richEditor"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1" />
+
+</LinearLayout>
